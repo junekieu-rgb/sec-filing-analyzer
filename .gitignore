@@ -1,0 +1,20 @@
+# Sample data and generated outputs — not tracked in repo
+*.json
+*.db
+*.xlsx
+*.docx
+*.pdf
+# Ignore analysis output text files, but keep requirements.txt
+*_analysis.txt
+alphabet_analysis.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store

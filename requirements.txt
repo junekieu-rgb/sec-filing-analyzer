@@ -1,0 +1,7 @@
+anthropic
+requests
+beautifulsoup4
+pandas
+python-docx
+openpyxl
+lxml
