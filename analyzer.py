@@ -237,11 +237,16 @@ if not revenue or not net_income:
 
 net_income_margin = net_income / revenue
 
-margin_compression = [0.32, 0.31, 0.29]
+
+def projected_margin_for_year(year, base_margin, annual_compression=0.01):
+    """Operating margin anchored to the company's actual extracted margin,
+    eroding by `annual_compression` (percentage points) per year after Year 1."""
+    return max(0.0, base_margin - annual_compression * (year - 1))
+
 
 for year in range(1, 4):
     projected_revenue = revenue * (1 + growth) ** year
-    projected_margin = margin_compression[year - 1]
+    projected_margin = projected_margin_for_year(year, margin_operating)
     projected_operating_income = projected_revenue * projected_margin
     projected_net_income = projected_revenue * net_income_margin
 
@@ -297,15 +302,15 @@ export_projection = {
     ],
     "Operating Margin": [
         f"{data['operating_margin']:.1%}",
-        "32.0%",
-        "31.0%",
-        "29.0%"
+        f"{projected_margin_for_year(1, margin_operating):.1%}",
+        f"{projected_margin_for_year(2, margin_operating):.1%}",
+        f"{projected_margin_for_year(3, margin_operating):.1%}"
     ],
     "Operating Income ($M)": [
         f"${data['revenue_millions'] * data['operating_margin']:,.0f}",
-        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 1 * 0.32:,.0f}",
-        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 2 * 0.31:,.0f}",
-        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 3 * 0.29:,.0f}"
+        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 1 * projected_margin_for_year(1, margin_operating):,.0f}",
+        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 2 * projected_margin_for_year(2, margin_operating):,.0f}",
+        f"${data['revenue_millions'] * (1 + data['revenue_growth']) ** 3 * projected_margin_for_year(3, margin_operating):,.0f}"
     ],
     "Net Income ($M)": [
         f"${data['net_income_millions']:,.0f}M",
@@ -348,10 +353,10 @@ Current Year Financials:
 - Capex: ${data['capex_millions']:,}M
 - Pending Acquisitions: {', '.join(data['pending_acquisitions'])}
 
-3-Year Projection (assuming {data['revenue_growth']:.1%} growth and margin compression to 32%, 31%, 29%):
-- Year 1: Revenue ${revenue * (1 + growth) ** 1:,.0f}M | Operating Income ${revenue * (1 + growth) ** 1 * margin_operating:,.0f}M | Net Income ${revenue * (1 + growth) ** 1 * net_income_margin:,.0f}M
-- Year 2: Revenue ${revenue * (1 + growth) ** 2:,.0f}M | Operating Income ${revenue * (1 + growth) ** 2 * margin_operating:,.0f}M | Net Income ${revenue * (1 + growth) ** 2 * net_income_margin:,.0f}M
-- Year 3: Revenue ${revenue * (1 + growth) ** 3:,.0f}M | Operating Income ${revenue * (1 + growth) ** 3 * margin_operating:,.0f}M | Net Income ${revenue * (1 + growth) ** 3 * net_income_margin:,.0f}M
+3-Year Projection (assuming {data['revenue_growth']:.1%} growth and operating margin eroding from {margin_operating:.1%} toward {projected_margin_for_year(3, margin_operating):.1%}):
+- Year 1: Revenue ${revenue * (1 + growth) ** 1:,.0f}M | Operating Income ${revenue * (1 + growth) ** 1 * projected_margin_for_year(1, margin_operating):,.0f}M | Net Income ${revenue * (1 + growth) ** 1 * net_income_margin:,.0f}M
+- Year 2: Revenue ${revenue * (1 + growth) ** 2:,.0f}M | Operating Income ${revenue * (1 + growth) ** 2 * projected_margin_for_year(2, margin_operating):,.0f}M | Net Income ${revenue * (1 + growth) ** 2 * net_income_margin:,.0f}M
+- Year 3: Revenue ${revenue * (1 + growth) ** 3:,.0f}M | Operating Income ${revenue * (1 + growth) ** 3 * projected_margin_for_year(3, margin_operating):,.0f}M | Net Income ${revenue * (1 + growth) ** 3 * net_income_margin:,.0f}M
 
 Key Risks: {', '.join(data['top_3_risks'])}
 Key Growth Driver: {data['key_growth_driver']}
@@ -427,7 +432,7 @@ doc.add_heading("3-Year Income Statement Projection", 1)
 net_income_margin = data['net_income_millions'] / data['revenue_millions']
 for year in range(1, 4):
     proj_rev = data['revenue_millions'] * (1 + data['revenue_growth']) ** year
-    proj_margin = [0.32, 0.31, 0.29][year - 1]
+    proj_margin = projected_margin_for_year(year, margin_operating)
     proj_op = proj_rev * proj_margin
     proj_ni = proj_rev * net_income_margin
     doc.add_paragraph(

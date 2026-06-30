@@ -27,9 +27,9 @@ Extracted metrics:
   Capex: $248M
 
 --- 3-YEAR INCOME STATEMENT PROJECTION ---
-  Year 1: Revenue $10,521M | Operating Margin 32.0% | Operating Income $3,367M
-  Year 2: Revenue $10,732M | Operating Margin 31.0% | Operating Income $3,327M
-  Year 3: Revenue $10,946M | Operating Margin 29.0% | Operating Income $3,174M
+  Year 1: Revenue $10,521M | Operating Margin 20.8% | Operating Income $2,188M
+  Year 2: Revenue $10,732M | Operating Margin 19.8% | Operating Income $2,125M
+  Year 3: Revenue $10,946M | Operating Margin 18.8% | Operating Income $2,058M
 
 Exported to eBay_Inc._2025_analysis.xlsx
 Exported to eBay_Inc._2025_analysis.docx
